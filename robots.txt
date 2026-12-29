@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /enquire.php
+Sitemap: https://globalinspiranxt.org/sitemap.xml
