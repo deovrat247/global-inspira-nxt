@@ -4,7 +4,7 @@
  * Copy config.local.example.php to config.local.php on the server and override there.
  */
 $config = [
-    // false = search engines are told not to index and a "draft" bar shows what is missing.
+    // false = search engines are told not to index the site.
     'live'            => false,
 
     'site_url'        => 'https://globalinspiranxt.org',

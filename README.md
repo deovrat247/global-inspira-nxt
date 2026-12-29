@@ -10,7 +10,7 @@ Run locally: `C:\xampp\php\php.exe -S localhost:8090` in this folder.
 3. Confirm everything marked CONFIRM in `config.php`.
 4. Send a test enquiry. Check the email and `storage/leads.php`.
 5. Open `/storage/leads.php` and `/config.php` in a browser. Neither may show any data.
-6. Set `live` to `true` to remove the draft bar and allow search engines.
+6. Set `live` to `true` to allow search engines.
 
 ## Leads
 Each lead is one JSON line in `storage/leads.php`, which must be writable by PHP. It is also emailed, and sent to `lead_webhook` when set.

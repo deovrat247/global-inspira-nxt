@@ -11,7 +11,6 @@ h3{font-size:22px;line-height:1.2;font-weight:700}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid #1d58c9;outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:9}
-.draft{background:#7a1f12;color:#fff;font-size:15px;padding:8px max(4vw,16px)}
 .top{display:flex;align-items:center;gap:28px;padding:10px max(4vw,16px);background:#fff}
 .brand{font-size:24px;line-height:1;font-weight:500;text-decoration:none;white-space:nowrap}.brand b{font-weight:800}
 .top nav{display:flex;gap:22px;margin-inline:auto}.top nav a{white-space:nowrap;text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline}

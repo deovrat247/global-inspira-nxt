@@ -9,14 +9,6 @@ function asset(string $f): string {
     return 'assets/' . $f . '?v=' . @filemtime(__DIR__ . '/../assets/' . $f);
 }
 
-function missing(array $c): array {
-    $m = [];
-    if (!$c['agent_rera']) $m[] = 'MahaRERA agent number';
-    if (!$c['lead_email']) $m[] = 'email address for leads';
-    if (!$c['meta_pixel_id']) $m[] = 'Meta Pixel ID';
-    $m[] = 'client sign-off on amenities, brochure and photos';
-    return $m;
-}
 
 function page_top(array $c, string $title, string $desc, bool $index = true): void { ?>
 <!doctype html>
@@ -44,7 +36,6 @@ fbq('init',<?= json_encode($c['meta_pixel_id']) ?>);fbq('track','PageView');
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<?php if (!$c['live']): ?><p class="draft"><b>Draft, not public.</b> Still needed: <?= e(implode('; ', missing($c))) ?>.</p><?php endif ?>
 <header class="top">
   <a class="brand" href="./">Global Inspira <b>Nxt</b></a>
   <nav aria-label="Sections">
