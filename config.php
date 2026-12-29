@@ -32,23 +32,28 @@ $config = [
     'rera_promoter'   => 'Global Infrastructures',
     'rera_url'        => 'https://maharerait.maharashtra.gov.in/public/project/view/68102',
 
-    // From a marketing site that quotes the register. CONFIRM on the register's project page.
-    'completion'      => '30 June 2030',
-    'towers'          => 5,
-    'units'           => 623,
+    // From the client's launch message, 29 Dec 2026
+    'completion'      => 'June 2030',
+    'floors'          => 29,
+    'booking'         => ['2 BHK' => '₹1,80,000', '3 and 4 BHK' => '₹2,70,000'], // cost sheet: non-refundable,
+    // Loan calculator starting point. Visitors can change all three. Rate: SBI advertised from 7.50% in December 2026.
+    'loan'            => ['down' => 25, 'rate' => 8.0, 'years' => 20],
+    'map_url'         => 'https://maps.app.goo.gl/1H2qJCysdTDNZMvX9',
+    // Not shown on the site until the client explains the difference:
+    // client says 7 towers, 900+ homes, 9 acres; the Nxt registration is quoted as 5 towers, 623 homes, 11.2 acres.
 
-    // Indicative list seen on marketing sites, Dec 2026. CONFIRM against the current price sheet.
-    // [type, plan, carpet sq ft, price]
+    // Cost sheet dated 17 Nov 2026 covers towers 3 to 7 and has lower starting prices for some homes
+    // (2 BHK 79.80 lakh, 3 BHK 1.435 crore, 4 BHK duplex 1.93 crore). The later launch message is used here. CONFIRM.
+
+    // "Peak Horizon" was this project's name before MahaRERA registration (user, 29 Dec 2026).
+
+    // Starting prices from the same message. [type, plan, smallest sq ft, largest sq ft, starting price]
     'homes'           => [
-        ['2 BHK', 'Smart',   655,  '₹79.80 lakh'],
-        ['2 BHK', 'Prime',   759,  '₹89.50 lakh'],
-        ['2 BHK', 'Prime',   775,  '₹91.30 lakh'],
-        ['2 BHK', 'Prime',   795,  '₹93.82 lakh'],
-        ['2 BHK', 'Supreme', 844,  '₹98.70 lakh'],
-        ['2 BHK', 'Supreme', 867,  '₹1.02 crore'],
-        ['3 BHK', 'Luxury',  1237, '₹1.43 crore'],
-        ['4 BHK duplex', 'Plan A', 1712, '₹1.93 crore'],
-        ['4 BHK duplex', 'Plan B', 1772, '₹2.03 crore'],
+        ['2 BHK', 'Prime', 649, 649, '₹80 lakh'],
+        ['2 BHK', 'Supreme', 746, 790, '₹90 lakh'],
+        ['2 BHK', 'Grandeur', 840, 880, '₹1 crore'],
+        ['3 BHK', 'Premium and Luxury', 1100, 1250, '₹1.50 crore'],
+        ['4 BHK duplex', 'Duplex', 1650, 1700, '₹2 crore'],
     ],
 ];
 

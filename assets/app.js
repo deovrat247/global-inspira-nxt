@@ -51,5 +51,39 @@
     ask.addEventListener('click', e => { if (e.target === ask) ask.close(); });
   }
 
+  const emi = document.getElementById('emi');
+  if (emi) {
+    const $ = id => document.getElementById('emi-' + id);
+    const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    const short = n => n >= 1e7 ? `₹${(n / 1e7).toFixed(2).replace(".00", "")} crore` : `₹${+(n / 1e5).toFixed(2)} lakh`;
+    const show = () => {
+      const price = +$('home').value, down = price * $('down').value / 100, loan = price - down;
+      const r = $('rate').value / 1200, n = $('years').value * 12;
+      const pay = loan * r / (1 - (1 + r) ** -n), total = pay * n;
+      $('down-out').textContent = `${$('down').value}%, ${short(down)}`;
+      $('rate-out').textContent = `${(+$('rate').value).toFixed(2)}%`;
+      $('years-out').textContent = `${$('years').value} years`;
+      for (const k of ['down', 'rate', 'years']) $(k).setAttribute('aria-valuetext', $(k + '-out').textContent);
+      $('sum').textContent = inr(pay);
+      $('loan').textContent = short(loan);
+      $('int').textContent = short(total - loan);
+      $('total').textContent = short(total);
+      $('part').style.width = loan / total * 100 + '%';
+      const type = $('home').selectedOptions[0].dataset.type;
+      $('ask').dataset.interest = type;
+      $('ask').textContent = `Get ${type} plans and prices`;
+    };
+    emi.addEventListener('input', show);
+    emi.addEventListener('submit', e => e.preventDefault());
+    emi.addEventListener('change', () => { if (window.fbq) fbq('trackCustom', 'UseLoanCalculator'); }, { once: true });
+    show();
+  }
+
+  const videos = [...document.querySelectorAll('video[data-video]')];
+  for (const v of videos) {
+    v.addEventListener('play', () => { for (const o of videos) if (o !== v) o.pause(); });
+    v.addEventListener('play', () => { if (window.fbq) fbq('trackCustom', 'WatchSampleFlat', { flat: v.dataset.video }); }, { once: true });
+  }
+
   for (const a of document.querySelectorAll('[data-track]')) a.addEventListener('click', () => { if (window.fbq) fbq('track', a.dataset.track); });
 })();

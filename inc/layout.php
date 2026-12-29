@@ -14,7 +14,7 @@ function missing(array $c): array {
     if (!$c['agent_rera']) $m[] = 'MahaRERA agent number';
     if (!$c['lead_email']) $m[] = 'email address for leads';
     if (!$c['meta_pixel_id']) $m[] = 'Meta Pixel ID';
-    $m[] = 'client sign-off on prices, amenities and photos';
+    $m[] = 'client sign-off on amenities, brochure and photos';
     return $m;
 }
 
@@ -48,7 +48,7 @@ fbq('init',<?= json_encode($c['meta_pixel_id']) ?>);fbq('track','PageView');
 <header class="top">
   <a class="brand" href="./">Global Inspira <b>Nxt</b></a>
   <nav aria-label="Sections">
-    <a href="./#homes">Homes and prices</a><a href="./#amenities">Amenities</a><a href="./#location">Location</a><a href="./#faq">Questions</a>
+    <a href="./#homes">Prices</a><a href="./#loan">Loan calculator</a><a href="./#amenities">Amenities</a><a href="./#location">Location</a><a href="./#faq">Questions</a>
   </nav>
   <a class="call" href="tel:<?= e($c['phone']) ?>" data-track="Contact"><?= e($c['phone_display']) ?></a>
   <a class="rera" href="<?= e($c['rera_url']) ?>" target="_blank" rel="noopener">

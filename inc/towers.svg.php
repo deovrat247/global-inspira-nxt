@@ -1,13 +1,13 @@
-<svg class="art" viewBox="0 230 1200 330" preserveAspectRatio="xMinYMax slice" role="img" aria-label="Illustration of five apartment towers at sunrise">
+<svg class="art" viewBox="0 230 1200 330" preserveAspectRatio="xMinYMax slice" role="img" aria-label="Illustration of apartment towers at sunrise">
 <defs>
 <pattern id="w" width="22" height="19" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="14" height="8" fill="#26310f" opacity=".5"/><rect x="2" y="14" width="18" height="2" fill="#fff" opacity=".28"/></pattern>
 <linearGradient id="l" x2="1"><stop stop-color="#7d8b45"/><stop offset="1" stop-color="#a9ad5f"/></linearGradient>
 </defs>
-<circle cx="640" cy="372" r="96" fill="#fff3cf"/>
+<circle cx="770" cy="372" r="96" fill="#fff3cf"/>
 <path d="M0 420C160 360 260 400 420 372S760 330 900 372s210 4 300-20v208H0z" fill="#e9b85c"/>
 <path d="M0 462c200-46 330-18 520-34s420-30 680 6v126H0z" fill="#b99a45"/>
 <g id="t">
-<?php foreach ([[40,346,110],[176,300,110],[312,262,118],[456,312,110],[592,352,110]] as [$x, $y, $w]): $h = 520 - $y; $s = 30; ?>
+<?php foreach ([[30,350,84],[132,312,84],[234,280,88],[340,258,90],[448,286,88],[554,318,84],[656,354,84]] as [$x, $y, $w]): $h = 520 - $y; $s = 24; ?>
 <path d="M<?= $x ?> <?= $y ?>h<?= $w ?>v<?= $h ?>h-<?= $w ?>z" fill="url(#l)"/>
 <path d="M<?= $x ?> <?= $y ?>h<?= $w ?>v<?= $h ?>h-<?= $w ?>z" fill="url(#w)"/>
 <path d="M<?= $x ?> <?= $y ?>h<?= $s ?>v<?= $h ?>h-<?= $s ?>z" fill="#3c4a1e" opacity=".72"/>
