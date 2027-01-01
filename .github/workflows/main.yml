@@ -1,0 +1,27 @@
+name: prop360
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Deploy via SFTP (SSH)
+      - name: Deploy to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.PROD_SSH_HOST }}
+          username: ${{ secrets.PROD_SSH_USERNAME }}
+          password: ${{ secrets.PROD_SSH_PASSWORD }}
+          port: 22
+          source: "./"
+          target: "/home/globalinspiranxt/htdocs/globalinspiranxt.org/"
+          strip_components: 0
+          rm: false
